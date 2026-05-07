@@ -2,65 +2,48 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('pages.home');
-})->name('home');
+Route::get('/', [App\Http\Controllers\PageController::class, 'home'])->name('pages.home');
 
-Route::get('/about', function () {
-    return view('pages.about');
-})->name('about');
+Route::get('/about', [App\Http\Controllers\PageController::class, 'about'])->name('pages.about');
 
-Route::get('/departments', function () {
-    return view('pages.departments');
-})->name('departments');
+Route::get('/departments', [App\Http\Controllers\PageController::class, 'departments'])->name('pages.departments');
 
-Route::get('/services', function () {
-    return view('pages.services');
-})->name('services');
+Route::get('/services', [App\Http\Controllers\PageController::class, 'services'])->name('pages.services');
 
-Route::get('/doctors', function () {
-    return view('pages.doctors');
-})->name('doctors');
+Route::get('/doctors', [App\Http\Controllers\PageController::class, 'doctors'])->name('pages.doctors');
 
-Route::get('/department-details', function () {
-    return view('pages.department-details');
-})->name('department-details');
+Route::get('/department-details', [App\Http\Controllers\PageController::class, 'department-details'])->name('pages.department-details');
 
-Route::get('/service-details', function () {
-    return view('pages.service-details');
-})->name('service-details');
+Route::get('/service-details', [App\Http\Controllers\PageController::class, 'service-details'])->name('pages.service-details');
 
-Route::get('/appointment', function () {
-    return view('pages.appointment');
-})->name('appointment');
+Route::get('/appointment', [App\Http\Controllers\PageController::class, 'appointment'])->name('pages.appointment');
 
-Route::get('/testimonials', function () {
-    return view('pages.testimonials');
-})->name('testimonials');
+Route::get('/testimonials', [App\Http\Controllers\PageController::class, 'testimonials'])->name('pages.testimonials');
 
-Route::get('/faq', function () {
-    return view('pages.faq');
-})->name('faq');
+Route::get('/faq', [App\Http\Controllers\PageController::class, 'faq'])->name('pages.faq');
 
-Route::get('/gallery', function () {
-    return view('pages.gallery');
-})->name('gallery');
+Route::get('/gallery', [App\Http\Controllers\PageController::class, 'gallery'])->name('pages.gallery');
 
-Route::get('/terms', function () {
-    return view('pages.terms');
-})->name('terms');
+Route::get('/terms', [App\Http\Controllers\PageController::class, 'terms'])->name('pages.terms');
 
-Route::get('/privacy', function () {
-    return view('pages.privacy');
-})->name('privacy');
+Route::get('/privacy', [App\Http\Controllers\PageController::class, 'privacy'])->name('pages.privacy');
 
-Route::get('/404', function () {
-    return view('pages.404');
-})->name('404');
+Route::get('/contact', [App\Http\Controllers\PageController::class, 'contact'])->name('pages.contact');
 
-Route::get('/contact', function () {
-    return view('pages.contact');
-})->name('contact');
+
+Route::get('/backends', [App\Http\Controllers\Backends\DashboardController::class, 'index'])->name('backends.dashboard');
+
+Route::get('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'index'])->name('backends.doctors.index');
+
+Route::get('/backends/doctors/create', [App\Http\Controllers\Backends\DoctorController::class, 'create'])->name('backends.doctors.create');
+
+Route::post('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'store'])->name('backends.doctors.store');
+
+Route::get('/backends/doctors/{id}/edit', [App\Http\Controllers\Backends\DoctorController::class, 'edit'])->name('backends.doctors.edit');
+
+Route::put('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'update'])->name('backends.doctors.update');
+
+Route::delete('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'destroy'])->name('backends.doctors.destroy');
 
 Auth::routes();
 

@@ -9,8 +9,8 @@
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="{{ asset('/assets/img/favicon.png')}}" rel="icon">
+  <link href="{{ asset('/assets/img/apple-touch-icon.png')}}" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -20,15 +20,15 @@
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="{{ asset('/assets/vendor/bootstrap-icons/bootstrap-icons.css')}}" rel="stylesheet">
+  <link href="{{ asset('/assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+  <link href="{{ asset('/assets/vendor/aos/aos.css')}}" rel="stylesheet">
+  <link href="{{ asset('/assets/vendor/glightbox/css/glightbox.min.css')}}" rel="stylesheet">
+  <link href="{{ asset('/assets/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet">
+  <link href="{{ asset('/assets/vendor/swiper/swiper-bundle.min.css')}}" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="{{ asset('/assets/css/main.css')}}" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Clinic
@@ -70,42 +70,25 @@
 
         <nav id="navmenu" class="navmenu">
           <ul>
-            <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
-            <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a></li>
-            <li><a href="{{ route('departments') }}" class="{{ request()->routeIs('departments') ? 'active' : '' }}">Departments</a></li>
-            <li><a href="{{ route('services') }}" class="{{ request()->routeIs('services') ? 'active' : '' }}">Services</a></li>
-            <li><a href="{{ route('doctors') }}" class="{{ request()->routeIs('doctors') ? 'active' : '' }}">Doctors</a></li>
+            <li><a href="{{ route('pages.home') }}" class="{{ request()->routeIs('pages.home') ? 'active' : '' }}">Home</a></li>
+            <li><a href="{{ route('pages.about') }}" class="{{ request()->routeIs('pages.about') ? 'active' : '' }}">About</a></li>
+            <li><a href="{{ route('pages.departments') }}" class="{{ request()->routeIs('pages.departments') ? 'active' : '' }}">Departments</a></li>
+            <li><a href="{{ route('pages.services') }}" class="{{ request()->routeIs('pages.services') ? 'active' : '' }}">Services</a></li>
+            <li><a href="{{ route('pages.doctors') }}" class="{{ request()->routeIs('pages.doctors') ? 'active' : '' }}">Doctors</a></li>
             <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="{{ route('department-details') }}" class="{{ request()->routeIs('department-details') ? 'active' : '' }}">Department Details</a></li>
-              <li><a href="{{ route('service-details') }}" class="{{ request()->routeIs('service-details') ? 'active' : '' }}">Service Details</a></li>
-              <li><a href="{{ route('appointment') }}" class="{{ request()->routeIs('appointment') ? 'active' : '' }}">Appointment</a></li>
-              <li><a href="{{ route('testimonials') }}" class="{{ request()->routeIs('testimonials') ? 'active' : '' }}">Testimonials</a></li>
-              <li><a href="{{ route('faq') }}" class="{{ request()->routeIs('faq') ? 'active' : '' }}">Frequently Asked Questions</a></li>
-              <li><a href="{{ route('gallery') }}" class="{{ request()->routeIs('gallery') ? 'active' : '' }}">Gallery</a></li>
-              <li><a href="{{ route('terms') }}" class="{{ request()->routeIs('terms') ? 'active' : '' }}">Terms</a></li>
-              <li><a href="{{ route('privacy') }}" class="{{ request()->routeIs('privacy') ? 'active' : '' }}">Privacy</a></li>
-              <li><a href="{{ route('404') }}" class="{{ request()->routeIs('404') ? 'active' : '' }}">404</a></li>
+              <li><a href="{{ route('pages.department-details') }}" class="{{ request()->routeIs('pages.department-details') ? 'active' : '' }}">Department Details</a></li>
+              <li><a href="{{ route('pages.service-details') }}" class="{{ request()->routeIs('pages.service-details') ? 'active' : '' }}">Service Details</a></li>
+              <li><a href="{{ route('pages.appointment') }}" class="{{ request()->routeIs('pages.appointment') ? 'active' : '' }}">Appointment</a></li>
+              <li><a href="{{ route('pages.testimonials') }}" class="{{ request()->routeIs('pages.testimonials') ? 'active' : '' }}">Testimonials</a></li>
+              <li><a href="{{ route('pages.faq') }}" class="{{ request()->routeIs('pages.faq') ? 'active' : '' }}">Frequently Asked Questions</a></li>
+              <li><a href="{{ route('pages.gallery') }}" class="{{ request()->routeIs('pages.gallery') ? 'active' : '' }}">Gallery</a></li>
+              <li><a href="{{ route('pages.terms') }}" class="{{ request()->routeIs('pages.terms') ? 'active' : '' }}">Terms</a></li>
+              <li><a href="{{ route('pages.privacy') }}" class="{{ request()->routeIs('pages.privacy') ? 'active' : '' }}">Privacy</a></li>
             </ul>
             </li>
-            <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul>
-                <li><a href="#">Dropdown 1</a></li>
-                <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                  <ul>
-                    <li><a href="#">Deep Dropdown 1</a></li>
-                    <li><a href="#">Deep Dropdown 2</a></li>
-                    <li><a href="#">Deep Dropdown 3</a></li>
-                    <li><a href="#">Deep Dropdown 4</a></li>
-                    <li><a href="#">Deep Dropdown 5</a></li>
-                  </ul>
-                </li>
-                <li><a href="#">Dropdown 2</a></li>
-                <li><a href="#">Dropdown 3</a></li>
-                <li><a href="#">Dropdown 4</a></li>
-              </ul>
-            </li>
-            <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a></li>
+            <li><a href="{{ route('pages.contact') }}" class="{{ request()->routeIs('pages.contact') ? 'active' : '' }}">Contact</a></li>
+            <li><a href="{{route('backends.dashboard')}}" class="{{ request()->routeIs('backends.dashboard') ? 'active' : '' }}">Admin Site</a></li>
           </ul>
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
@@ -258,15 +241,15 @@
   <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="{{ asset('/assets/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+  <script src="{{ asset('/assets/vendor/php-email-form/validate.js')}}"></script>
+  <script src="{{ asset('/assets/vendor/aos/aos.js')}}"></script>
+  <script src="{{ asset('/assets/vendor/glightbox/js/glightbox.min.js')}}"></script>
+  <script src="{{ asset('/assets/vendor/purecounter/purecounter_vanilla.js')}}"></script>
+  <script src="{{ asset('/assets/vendor/swiper/swiper-bundle.min.js')}}"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script src="{{ asset('/assets/js/main.js')}}"></script>
 
 </body>
 
