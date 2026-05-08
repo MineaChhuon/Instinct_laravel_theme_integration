@@ -1,5 +1,7 @@
 @extends('layouts.frontend')
 
+{{-- @section('title', 'Home') --}}
+
 @section('content')
 
     <!-- Hero Section -->

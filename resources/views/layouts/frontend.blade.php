@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - Clinic Bootstrap Template</title>
+  {{-- <title>Index - Clinic Bootstrap Template</title> --}}
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -29,6 +29,8 @@
 
   <!-- Main CSS File -->
   <link href="{{ asset('/assets/css/main.css')}}" rel="stylesheet">
+
+    <title>@yield('title', $title)</title>
 
   <!-- =======================================================
   * Template Name: Clinic
@@ -88,7 +90,9 @@
             </ul>
             </li>
             <li><a href="{{ route('pages.contact') }}" class="{{ request()->routeIs('pages.contact') ? 'active' : '' }}">Contact</a></li>
+            @auth
             <li><a href="{{route('backends.dashboard')}}" class="{{ request()->routeIs('backends.dashboard') ? 'active' : '' }}">Admin Site</a></li>
+            @endauth
           </ul>
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>

@@ -9,7 +9,7 @@ use App\Models\Doctor;
 class DoctorController extends Controller
 {
     public function index() {
-        $doctors = Doctor::all();
+        $doctors = Doctor::orderBy('created_at', 'desc')->get();
         return view('backends.doctors.index', compact('doctors'));
     }
 

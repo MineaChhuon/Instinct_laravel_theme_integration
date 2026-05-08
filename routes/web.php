@@ -31,19 +31,19 @@ Route::get('/privacy', [App\Http\Controllers\PageController::class, 'privacy'])-
 Route::get('/contact', [App\Http\Controllers\PageController::class, 'contact'])->name('pages.contact');
 
 
-Route::get('/backends', [App\Http\Controllers\Backends\DashboardController::class, 'index'])->name('backends.dashboard');
+Route::get('/backends', [App\Http\Controllers\Backends\DashboardController::class, 'index'])->name('backends.dashboard')->middleware('auth');
 
-Route::get('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'index'])->name('backends.doctors.index');
+Route::get('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'index'])->name('backends.doctors.index')->middleware('auth');
 
-Route::get('/backends/doctors/create', [App\Http\Controllers\Backends\DoctorController::class, 'create'])->name('backends.doctors.create');
+Route::get('/backends/doctors/create', [App\Http\Controllers\Backends\DoctorController::class, 'create'])->name('backends.doctors.create')->middleware('auth');
 
-Route::post('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'store'])->name('backends.doctors.store');
+Route::post('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'store'])->name('backends.doctors.store')->middleware('auth');
 
-Route::get('/backends/doctors/{id}/edit', [App\Http\Controllers\Backends\DoctorController::class, 'edit'])->name('backends.doctors.edit');
+Route::get('/backends/doctors/{id}/edit', [App\Http\Controllers\Backends\DoctorController::class, 'edit'])->name('backends.doctors.edit')->middleware('auth');
 
-Route::put('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'update'])->name('backends.doctors.update');
+Route::put('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'update'])->name('backends.doctors.update')->middleware('auth');
 
-Route::delete('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'destroy'])->name('backends.doctors.destroy');
+Route::delete('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'destroy'])->name('backends.doctors.destroy')->middleware('auth');
 
 Auth::routes();
 

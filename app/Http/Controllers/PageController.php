@@ -29,8 +29,6 @@ class PageController extends Controller
 
     public function doctors() {
         $doctors = Doctor::get();
-        return view('pages.doctors', [
-            'doctors' => $doctors
-        ]);
+        return view('pages.doctors', compact('doctors'));
     }
 }

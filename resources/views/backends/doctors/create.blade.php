@@ -1,5 +1,7 @@
 @extends('layouts.frontend')
 
+@section('title', 'Admin Site / Doctors / Create Form')
+
 @section('content')
 
     <!-- Page Title -->

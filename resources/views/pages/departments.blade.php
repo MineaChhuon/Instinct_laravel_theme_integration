@@ -1,5 +1,7 @@
 @extends('layouts.frontend')
 
+{{-- @section('title', 'Departments') --}}
+
 @section('content')
 
     <!-- Page Title -->

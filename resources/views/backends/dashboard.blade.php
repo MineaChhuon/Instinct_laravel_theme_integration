@@ -1,5 +1,7 @@
 @extends('layouts.frontend')
 
+{{-- @section('title', 'Admin Site / Dashboard') --}}
+
 @section('content')
 
     <!-- Page Title -->
@@ -34,7 +36,41 @@
             </div>
 
             <div class="col-md-9" data-aos="fade-up" data-aos-delay="100">
-                <h2>Welcome to Dashboard</h2>
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Welcome to Dashboard</h1>
+                    </div>
+
+                    <!-- Content Row -->
+                    <div class="row">
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                Doctors</div>
+                                            <div class="h2 mb-0 font-weight-bold text-gray-800">{{$doctorCount}}</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-user-md fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {{-- <h2>Welcome to Dashboard</h2>
+
+                <div class="card text-bg-light mb-3 text-center" style="max-width: 15rem;">
+                    <div class="card-header">Doctor Lists</div>
+                    <div class="card-body">
+                        <h2 class="card-title"><strong>{{$doctorCount}}</strong></h2>
+                    </div>
+                </div> --}}
             </div>
         </div>
 
