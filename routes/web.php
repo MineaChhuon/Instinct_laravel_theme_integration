@@ -1,50 +1,69 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Backends\DashboardController;
+use App\Http\Controllers\Backends\DoctorController;
+use App\Http\Controllers\Backends\UserController;
+use App\Http\Middleware\RoleMiddleware;
 
-Route::get('/', [App\Http\Controllers\PageController::class, 'home'])->name('pages.home');
+Route::controller(PageController::class)
+    ->name('pages.')
+    ->group(function () {
 
-Route::get('/about', [App\Http\Controllers\PageController::class, 'about'])->name('pages.about');
+        Route::get('/', 'home')->name('home');
+        Route::get('/about', 'about')->name('about');
+        Route::get('/departments', 'departments')->name('departments');
+        Route::get('/services', 'services')->name('services');
+        Route::get('/doctors', 'doctors')->name('doctors');
 
-Route::get('/departments', [App\Http\Controllers\PageController::class, 'departments'])->name('pages.departments');
+        Route::get('/department-details', 'departmentDetails')->name('department-details');
+        Route::get('/service-details', 'serviceDetails')->name('service-details');
 
-Route::get('/services', [App\Http\Controllers\PageController::class, 'services'])->name('pages.services');
+        Route::get('/appointment', 'appointment')->name('appointment');
+        Route::get('/testimonials', 'testimonials')->name('testimonials');
+        Route::get('/faq', 'faq')->name('faq');
+        Route::get('/gallery', 'gallery')->name('gallery');
 
-Route::get('/doctors', [App\Http\Controllers\PageController::class, 'doctors'])->name('pages.doctors');
-
-Route::get('/department-details', [App\Http\Controllers\PageController::class, 'department-details'])->name('pages.department-details');
-
-Route::get('/service-details', [App\Http\Controllers\PageController::class, 'service-details'])->name('pages.service-details');
-
-Route::get('/appointment', [App\Http\Controllers\PageController::class, 'appointment'])->name('pages.appointment');
-
-Route::get('/testimonials', [App\Http\Controllers\PageController::class, 'testimonials'])->name('pages.testimonials');
-
-Route::get('/faq', [App\Http\Controllers\PageController::class, 'faq'])->name('pages.faq');
-
-Route::get('/gallery', [App\Http\Controllers\PageController::class, 'gallery'])->name('pages.gallery');
-
-Route::get('/terms', [App\Http\Controllers\PageController::class, 'terms'])->name('pages.terms');
-
-Route::get('/privacy', [App\Http\Controllers\PageController::class, 'privacy'])->name('pages.privacy');
-
-Route::get('/contact', [App\Http\Controllers\PageController::class, 'contact'])->name('pages.contact');
+        Route::get('/terms', 'terms')->name('terms');
+        Route::get('/privacy', 'privacy')->name('privacy');
+        Route::get('/contact', 'contact')->name('contact');
+    });
 
 
-Route::get('/backends', [App\Http\Controllers\Backends\DashboardController::class, 'index'])->name('backends.dashboard')->middleware('auth');
+Route::middleware(['auth', RoleMiddleware::class])
+    ->prefix('backends')
+    ->name('backends.')
+    ->group(function () {
 
-Route::get('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'index'])->name('backends.doctors.index')->middleware('auth');
+        // Dashboard
+        Route::get('/', [DashboardController::class, 'index'])
+            ->name('dashboard');
 
-Route::get('/backends/doctors/create', [App\Http\Controllers\Backends\DoctorController::class, 'create'])->name('backends.doctors.create')->middleware('auth');
+        // Doctors (CRUD)
+        Route::prefix('doctors')->name('doctors.')->group(function () {
 
-Route::post('/backends/doctors', [App\Http\Controllers\Backends\DoctorController::class, 'store'])->name('backends.doctors.store')->middleware('auth');
+            Route::get('/', [DoctorController::class, 'index'])->name('index');
+            Route::get('/create', [DoctorController::class, 'create'])->name('create');
+            Route::post('/', [DoctorController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [DoctorController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [DoctorController::class, 'update'])->name('update');
+            Route::delete('/{id}', [DoctorController::class, 'destroy'])->name('destroy');
+        });
 
-Route::get('/backends/doctors/{id}/edit', [App\Http\Controllers\Backends\DoctorController::class, 'edit'])->name('backends.doctors.edit')->middleware('auth');
+        Route::prefix('users')->name('users.')->group(function () {
 
-Route::put('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'update'])->name('backends.doctors.update')->middleware('auth');
+            Route:: get('/', [UserController::class, 'index'])->name('index');
+            Route::get('/create', [UserController::class, 'create'])->name('create');
+            Route::post('/', [UserController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [UserController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [UserController::class, 'update'])->name('update');
+            Route::delete('/{id}', [UserController::class, 'destroy'])->name('destroy');
+        });
 
-Route::delete('/backends/doctors/{id}', [App\Http\Controllers\Backends\DoctorController::class, 'destroy'])->name('backends.doctors.destroy')->middleware('auth');
+    });
 
-Auth::routes();
+    Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    Route::get('/home', [HomeController::class, 'index'])->name('home');

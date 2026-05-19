@@ -20,7 +20,7 @@
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
-:root { 
+:root {
   --background-color: #ffffff; /* Background color for the entire website, including individual sections */
   --default-color: #3c4049; /* Default color used for the majority of the text content across the entire website */
   --heading-color: #112344; /* Color for headings, subheadings and title throughout the website */
@@ -6216,4 +6216,19 @@ section,
   padding-top: 60px;
   padding-bottom: 60px;
   /* Add your styles here */
+}
+
+label.required::after {
+    content: " *";
+    color: #dc3545;
+}
+
+.chart-container {
+    position: relative;
+    height: 320px; /* SAME height for both */
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
 }

@@ -2,37 +2,37 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  {{-- <title>Index - Clinic Bootstrap Template</title> --}}
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    {{-- <title>Index - Clinic Bootstrap Template</title> --}}
+    <meta name="description" content="">
+    <meta name="keywords" content="">
 
-  <!-- Favicons -->
-  <link href="{{ asset('/assets/img/favicon.png')}}" rel="icon">
-  <link href="{{ asset('/assets/img/apple-touch-icon.png')}}" rel="apple-touch-icon">
+    <!-- Favicons -->
+    <link href="{{ asset('/assets/img/favicon.png') }}" rel="icon">
+    <link href="{{ asset('/assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
-    rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="{{ asset('/assets/vendor/bootstrap-icons/bootstrap-icons.css')}}" rel="stylesheet">
-  <link href="{{ asset('/assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
-  <link href="{{ asset('/assets/vendor/aos/aos.css')}}" rel="stylesheet">
-  <link href="{{ asset('/assets/vendor/glightbox/css/glightbox.min.css')}}" rel="stylesheet">
-  <link href="{{ asset('/assets/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet">
-  <link href="{{ asset('/assets/vendor/swiper/swiper-bundle.min.css')}}" rel="stylesheet">
+    <!-- Vendor CSS Files -->
+    <link href="{{ asset('/assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/aos/aos.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
-  <!-- Main CSS File -->
-  <link href="{{ asset('/assets/css/main.css')}}" rel="stylesheet">
+    <!-- Main CSS File -->
+    <link href="{{ asset('/assets/css/main.css') }}" rel="stylesheet">
 
     <title>@yield('title', $title)</title>
 
-  <!-- =======================================================
+    <!-- =======================================================
   * Template Name: Clinic
   * Template URL: https://bootstrapmade.com/clinic-bootstrap-template/
   * Updated: Jul 23 2025 with Bootstrap v5.3.7
@@ -43,217 +43,249 @@
 
 <body class="index-page">
 
-  <header id="header" class="header fixed-top">
+    <header id="header" class="header fixed-top">
 
-    <div class="topbar d-flex align-items-center dark-background">
-      <div class="container d-flex justify-content-center justify-content-md-between">
-        <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope d-flex align-items-center"><a
-              href="mailto:contact@example.com">chhuomenea@gmail.com</a></i>
-          <i class="bi bi-phone d-flex align-items-center ms-4"><span>(+855) 96 91 56 896</span></i>
-        </div>
-        <div class="social-links d-none d-md-flex align-items-center">
-          <a href="#!" class="twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#!" class="facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#!" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#!" class="linkedin"><i class="bi bi-linkedin"></i></a>
-        </div>
-      </div>
-    </div><!-- End Top Bar -->
-
-    <div class="branding d-flex align-items-cente">
-
-      <div class="container position-relative d-flex align-items-center justify-content-between">
-        <a href="{{ route('home') }}" class="logo d-flex align-items-center">
-          <!-- Uncomment the line below if you also wish to use an image logo -->
-          <!-- <img src="assets/img/logo.webp" alt=""> -->
-          <h1 class="sitename">Clinic</h1>
-        </a>
-
-        <nav id="navmenu" class="navmenu">
-          <ul>
-            <li><a href="{{ route('pages.home') }}" class="{{ request()->routeIs('pages.home') ? 'active' : '' }}">Home</a></li>
-            <li><a href="{{ route('pages.about') }}" class="{{ request()->routeIs('pages.about') ? 'active' : '' }}">About</a></li>
-            <li><a href="{{ route('pages.departments') }}" class="{{ request()->routeIs('pages.departments') ? 'active' : '' }}">Departments</a></li>
-            <li><a href="{{ route('pages.services') }}" class="{{ request()->routeIs('pages.services') ? 'active' : '' }}">Services</a></li>
-            <li><a href="{{ route('pages.doctors') }}" class="{{ request()->routeIs('pages.doctors') ? 'active' : '' }}">Doctors</a></li>
-            <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="{{ route('pages.department-details') }}" class="{{ request()->routeIs('pages.department-details') ? 'active' : '' }}">Department Details</a></li>
-              <li><a href="{{ route('pages.service-details') }}" class="{{ request()->routeIs('pages.service-details') ? 'active' : '' }}">Service Details</a></li>
-              <li><a href="{{ route('pages.appointment') }}" class="{{ request()->routeIs('pages.appointment') ? 'active' : '' }}">Appointment</a></li>
-              <li><a href="{{ route('pages.testimonials') }}" class="{{ request()->routeIs('pages.testimonials') ? 'active' : '' }}">Testimonials</a></li>
-              <li><a href="{{ route('pages.faq') }}" class="{{ request()->routeIs('pages.faq') ? 'active' : '' }}">Frequently Asked Questions</a></li>
-              <li><a href="{{ route('pages.gallery') }}" class="{{ request()->routeIs('pages.gallery') ? 'active' : '' }}">Gallery</a></li>
-              <li><a href="{{ route('pages.terms') }}" class="{{ request()->routeIs('pages.terms') ? 'active' : '' }}">Terms</a></li>
-              <li><a href="{{ route('pages.privacy') }}" class="{{ request()->routeIs('pages.privacy') ? 'active' : '' }}">Privacy</a></li>
-            </ul>
-            </li>
-            <li><a href="{{ route('pages.contact') }}" class="{{ request()->routeIs('pages.contact') ? 'active' : '' }}">Contact</a></li>
-            @auth
-            <li><a href="{{route('backends.dashboard')}}" class="{{ request()->routeIs('backends.dashboard') ? 'active' : '' }}">Admin Site</a></li>
-            @endauth
-          </ul>
-          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-        </nav>
-
-      </div>
-
-    </div>
-
-  </header>
-
-  <main class="main">
-    @yield('content')
-  </main>
-
-  <footer id="footer" class="footer-16 footer position-relative">
-
-    <div class="container">
-
-      <div class="footer-main" data-aos="fade-up" data-aos-delay="100">
-        <div class="row align-items-start">
-
-          <div class="col-lg-5">
-            <div class="brand-section">
-              <a href="index.html" class="logo d-flex align-items-center mb-4">
-                <span class="sitename">Clinic</span>
-              </a>
-              <p class="brand-description">Crafting exceptional digital experiences through thoughtful design and
-                innovative solutions that elevate your brand presence.</p>
-
-              <div class="contact-info mt-5">
-                <div class="contact-item">
-                  <i class="bi bi-geo-alt"></i>
-                  <span>Betong Meanchey, Phnom Penh, Cambodia.</span>
+        <div class="topbar d-flex align-items-center dark-background">
+            <div class="container d-flex justify-content-center justify-content-md-between">
+                <div class="contact-info d-flex align-items-center">
+                    <i class="bi bi-envelope d-flex align-items-center"><a
+                            href="mailto:contact@example.com">chhuomenea@gmail.com</a></i>
+                    <i class="bi bi-phone d-flex align-items-center ms-4"><span>(+855) 96 91 56 896</span></i>
                 </div>
-                <div class="contact-item">
-                  <i class="bi bi-telephone"></i>
-                  <span>(+855) 96 91 56 896</span>
+                <div class="social-links d-none d-md-flex align-items-center">
+                    <a href="#!" class="twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#!" class="facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#!" class="instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#!" class="linkedin"><i class="bi bi-linkedin"></i></a>
                 </div>
-                <div class="contact-item">
-                  <i class="bi bi-envelope"></i>
-                  <span>chhuonmenea@gmail.com</span>
-                </div>
-              </div>
             </div>
-          </div>
+        </div><!-- End Top Bar -->
 
-          <div class="col-lg-7">
-            <div class="footer-nav-wrapper">
-              <div class="row">
+        <div class="branding d-flex align-items-cente">
 
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Studio</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Our Story</a>
-                      <a href="#!">Design Process</a>
-                      <a href="#!">Portfolio</a>
-                      <a href="#!">Case Studies</a>
-                      <a href="#!">Awards</a>
-                    </nav>
-                  </div>
-                </div>
+            <div class="container position-relative d-flex align-items-center justify-content-between">
+                <a href="{{ route('pages.home') }}" class="logo d-flex align-items-center">
+                    <!-- Uncomment the line below if you also wish to use an image logo -->
+                    <!-- <img src="assets/img/logo.webp" alt=""> -->
+                    <h1 class="sitename">Clinic</h1>
+                </a>
 
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Services</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Brand Identity</a>
-                      <a href="#!">Web Design</a>
-                      <a href="#!">Mobile Apps</a>
-                      <a href="#!">Digital Strategy</a>
-                      <a href="#!">Consultation</a>
-                    </nav>
-                  </div>
-                </div>
+                <nav id="navmenu" class="navmenu">
+                    <ul>
+                        <li><a href="{{ route('pages.home') }}"
+                                class="{{ request()->routeIs('pages.home') ? 'active' : '' }}">Home</a></li>
+                        <li><a href="{{ route('pages.about') }}"
+                                class="{{ request()->routeIs('pages.about') ? 'active' : '' }}">About</a></li>
+                        <li><a href="{{ route('pages.departments') }}"
+                                class="{{ request()->routeIs('pages.departments') ? 'active' : '' }}">Departments</a>
+                        </li>
+                        <li><a href="{{ route('pages.services') }}"
+                                class="{{ request()->routeIs('pages.services') ? 'active' : '' }}">Services</a></li>
+                        <li><a href="{{ route('pages.doctors') }}"
+                                class="{{ request()->routeIs('pages.doctors') ? 'active' : '' }}">Doctors</a></li>
 
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Resources</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Design Blog</a>
-                      <a href="#!">Style Guide</a>
-                      <a href="#!">Free Assets</a>
-                      <a href="#!">Tutorials</a>
-                      <a href="#!">Inspiration</a>
-                    </nav>
-                  </div>
-                </div>
+                        <li class="dropdown"><a href="#"><span>More Pages</span> <i
+                                    class="bi bi-chevron-down toggle-dropdown"></i></a>
+                            <ul>
+                                <li><a href="{{ route('pages.department-details') }}"
+                                        class="{{ request()->routeIs('pages.department-details') ? 'active' : '' }}">Department
+                                        Details</a></li>
+                                <li><a href="{{ route('pages.service-details') }}"
+                                        class="{{ request()->routeIs('pages.service-details') ? 'active' : '' }}">Service
+                                        Details</a></li>
+                                <li><a href="{{ route('pages.appointment') }}"
+                                        class="{{ request()->routeIs('pages.appointment') ? 'active' : '' }}">Appointment</a>
+                                </li>
+                                <li><a href="{{ route('pages.testimonials') }}"
+                                        class="{{ request()->routeIs('pages.testimonials') ? 'active' : '' }}">Testimonials</a>
+                                </li>
+                                <li><a href="{{ route('pages.faq') }}"
+                                        class="{{ request()->routeIs('pages.faq') ? 'active' : '' }}">Frequently Asked
+                                        Questions</a></li>
+                                <li><a href="{{ route('pages.gallery') }}"
+                                        class="{{ request()->routeIs('pages.gallery') ? 'active' : '' }}">Gallery</a>
+                                </li>
+                                <li><a href="{{ route('pages.terms') }}"
+                                        class="{{ request()->routeIs('pages.terms') ? 'active' : '' }}">Terms</a></li>
+                                <li><a href="{{ route('pages.privacy') }}"
+                                        class="{{ request()->routeIs('pages.privacy') ? 'active' : '' }}">Privacy</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li><a href="{{ route('pages.contact') }}"
+                                class="{{ request()->routeIs('pages.contact') ? 'active' : '' }}">Contact</a></li>
 
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Connect</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Start Project</a>
-                      <a href="#!">Schedule Call</a>
-                      <a href="#!">Join Newsletter</a>
-                      <a href="#!">Follow Updates</a>
-                      <a href="#!">Partnership</a>
-                    </nav>
-                  </div>
-                </div>
+                        @if (auth()->check() && auth()->user()->role === 'admin')
+                            <li>
+                                <a href="{{ route('backends.dashboard') }}"
+                                    class="{{ request()->routeIs('backends.dashboard') ? 'active' : '' }}">
+                                    Admin Site - {{ auth()->user()->name }}
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+                </nav>
 
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container">
-        <div class="bottom-content" data-aos="fade-up" data-aos-delay="300">
-          <div class="row align-items-center">
-
-            <div class="col-lg-6">
-              <div class="copyright">
-                <p>© <span class="sitename">Clinic</span>. All rights reserved.</p>
-              </div>
             </div>
 
-            <div class="col-lg-6">
-              <div class="legal-links">
-                <a href="#!">Privacy Policy</a>
-                <a href="#!">Terms of Service</a>
-                <a href="#!">Cookie Policy</a>
-                <div class="credits">
-                  <!-- All the links in the footer should remain intact. -->
-                  <!-- You can delete the links only if you've purchased the pro version. -->
-                  <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                  <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-                  Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>. Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
+        </div>
+
+    </header>
+
+    <main class="main pb-5">
+        @yield('content')
+    </main>
+
+    <footer id="footer" class="footer-16 footer position-relative">
+
+        <div class="container">
+
+            <div class="footer-main" data-aos="fade-up" data-aos-delay="100">
+                <div class="row align-items-start">
+
+                    <div class="col-lg-5">
+                        <div class="brand-section">
+                            <a href="index.html" class="logo d-flex align-items-center mb-4">
+                                <span class="sitename">Clinic</span>
+                            </a>
+                            <p class="brand-description">Crafting exceptional digital experiences through thoughtful
+                                design and
+                                innovative solutions that elevate your brand presence.</p>
+
+                            <div class="contact-info mt-5">
+                                <div class="contact-item">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>Betong Meanchey, Phnom Penh, Cambodia.</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-telephone"></i>
+                                    <span>(+855) 96 91 56 896</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-envelope"></i>
+                                    <span>chhuonmenea@gmail.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="footer-nav-wrapper">
+                            <div class="row">
+
+                                <div class="col-6 col-lg-3">
+                                    <div class="nav-column">
+                                        <h6>Studio</h6>
+                                        <nav class="footer-nav">
+                                            <a href="#!">Our Story</a>
+                                            <a href="#!">Design Process</a>
+                                            <a href="#!">Portfolio</a>
+                                            <a href="#!">Case Studies</a>
+                                            <a href="#!">Awards</a>
+                                        </nav>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-lg-3">
+                                    <div class="nav-column">
+                                        <h6>Services</h6>
+                                        <nav class="footer-nav">
+                                            <a href="#!">Brand Identity</a>
+                                            <a href="#!">Web Design</a>
+                                            <a href="#!">Mobile Apps</a>
+                                            <a href="#!">Digital Strategy</a>
+                                            <a href="#!">Consultation</a>
+                                        </nav>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-lg-3">
+                                    <div class="nav-column">
+                                        <h6>Resources</h6>
+                                        <nav class="footer-nav">
+                                            <a href="#!">Design Blog</a>
+                                            <a href="#!">Style Guide</a>
+                                            <a href="#!">Free Assets</a>
+                                            <a href="#!">Tutorials</a>
+                                            <a href="#!">Inspiration</a>
+                                        </nav>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-lg-3">
+                                    <div class="nav-column">
+                                        <h6>Connect</h6>
+                                        <nav class="footer-nav">
+                                            <a href="#!">Start Project</a>
+                                            <a href="#!">Schedule Call</a>
+                                            <a href="#!">Join Newsletter</a>
+                                            <a href="#!">Follow Updates</a>
+                                            <a href="#!">Partnership</a>
+                                        </nav>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-              </div>
             </div>
 
-          </div>
         </div>
-      </div>
-    </div>
 
-  </footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="bottom-content" data-aos="fade-up" data-aos-delay="300">
+                    <div class="row align-items-center">
 
-  <!-- Scroll Top -->
-  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+                        <div class="col-lg-6">
+                            <div class="copyright">
+                                <p>© <span class="sitename">Clinic</span>. All rights reserved.</p>
+                            </div>
+                        </div>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+                        <div class="col-lg-6">
+                            <div class="legal-links">
+                                <a href="#!">Privacy Policy</a>
+                                <a href="#!">Terms of Service</a>
+                                <a href="#!">Cookie Policy</a>
+                                <div class="credits">
+                                    <!-- All the links in the footer should remain intact. -->
+                                    <!-- You can delete the links only if you've purchased the pro version. -->
+                                    <!-- Licensing information: https://bootstrapmade.com/license/ -->
+                                    <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+                                    Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>. Distributed by
+                                    <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
+                                </div>
+                            </div>
+                        </div>
 
-  <!-- Vendor JS Files -->
-  <script src="{{ asset('/assets/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
-  <script src="{{ asset('/assets/vendor/php-email-form/validate.js')}}"></script>
-  <script src="{{ asset('/assets/vendor/aos/aos.js')}}"></script>
-  <script src="{{ asset('/assets/vendor/glightbox/js/glightbox.min.js')}}"></script>
-  <script src="{{ asset('/assets/vendor/purecounter/purecounter_vanilla.js')}}"></script>
-  <script src="{{ asset('/assets/vendor/swiper/swiper-bundle.min.js')}}"></script>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-  <!-- Main JS File -->
-  <script src="{{ asset('/assets/js/main.js')}}"></script>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+            class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="{{ asset('/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/php-email-form/validate.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/aos/aos.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+    <script src="{{ asset('/assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+
+    <!-- Main JS File -->
+    <script src="{{ asset('/assets/js/main.js') }}"></script>
 
 </body>
 
